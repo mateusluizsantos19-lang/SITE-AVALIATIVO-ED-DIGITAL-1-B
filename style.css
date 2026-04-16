@@ -1,0 +1,63 @@
+/* --- CONFIGURAÇÕES GLOBAIS E VARIÁVEIS --- */
+:root {
+    --primary: #006400; /* Verde Quadra */
+    --secondary: #ffcc00; /* Amarelo Bola */
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --radius: 8px;
+    --font-size-base: 16px;
+    --gap: 20px;
+}
+
+/* --- MODO ALTO CONTRASTE --- */
+body.high-contrast {
+    --primary: #ffff00;
+    --secondary: #ffffff;
+    --bg-color: #000000;
+    --text-color: #ffffff;
+}
+
+body {
+    font-size: var(--font-size-base);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* --- LAYOUT GRID (Mude as colunas aqui) --- */
+.grid-layout {
+    display: grid;
+    gap: var(--gap);
+    padding: var(--gap);
+    /* Mobile: 1 coluna */
+    grid-template-columns: 1fr; 
+}
+
+@media (min-width: 768px) {
+    .grid-layout {
+        /* Tablet/Desktop: 3 colunas */
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* --- COMPONENTES --- */
+.card {
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 15px;
+    transition: transform 0.2s;
+}
+
+/* --- ANIMAÇÕES SCROLL REVEAL --- */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
